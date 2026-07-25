@@ -1,12 +1,12 @@
-# 👵 SmartElderlyMonitoring — Edge AI Fainting & Fall Detection System
+# SmartElderlyMonitoring — Edge AI Fainting & Fall Detection System
 
-**ระบบเฝ้าระวังผู้สูงอายุล้มและหน้ามืดอัจฉประมวลผลบนบอร์ด Raspberry Pi 5 (Edge AI Standalone System)**
+**ระบบเฝ้าระวังผู้สูงอายุล้มและหน้ามืดอัจฉริยะประมวลผลบนบอร์ด Raspberry Pi 5 (Edge AI Standalone System)**
 
 ระบบตรวจจับการหกล้มและการหมดสติ (Fainting/Syncope Collapse) สำหรับผู้สูงอายุในพื้นที่ปิด ประมวลผลแบบ Real-time บนอุปกรณ์ระดับขอบ (Raspberry Pi 5) ด้วยโมเดล **YOLOv8-pose ONNX** ควบคู่กับ **C# ASP.NET Core (.NET 10) Minimal API Backend** และการสื่อสารภาพวิดีโอแบบ Low-Latency โดยไม่ต้องพึ่งพาอินเทอร์เน็ตภายนอก (100% Offline Capability)
 
 ---
 
-## 📐 สถาปัตยกรรมระบบ (System Architecture)
+## สถาปัตยกรรมระบบ (System Architecture)
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,7 @@ flowchart TD
 
 ---
 
-## ⭐ จุดเด่นและสเปกเชิงวิศวกรรม (Engineering Highlights)
+## จุดเด่นและสเปกเชิงวิศวกรรม (Engineering Highlights)
 
 1. **High-Efficiency Computer Vision Pipeline:**
    - ใช้โมเดล **YOLOv8-pose (INT8 Quantized ONNX)** ประมวลผลที่เฟรมเรต **20 – 30 FPS** บนชิปประมวลผล Raspberry Pi 5
@@ -38,7 +38,7 @@ flowchart TD
 
 ---
 
-## 📁 โครงสร้างไดเรกทอรี
+## โครงสร้างไดเรกทอรี
 
 ```text
 SmartElderlyMonitoring/
@@ -56,7 +56,7 @@ SmartElderlyMonitoring/
 
 ---
 
-## 🚀 การติดตั้งและรันใช้งานบน Raspberry Pi 5
+## การติดตั้งและรันใช้งานบน Raspberry Pi 5
 
 1. **เตรียมสภาพแวดล้อม (Prerequisites):**
    - Raspberry Pi OS (64-bit, Debian Bookworm)
@@ -81,7 +81,7 @@ SmartElderlyMonitoring/
 
 ---
 
-## 👨‍💻 พัฒนาโดย
+## พัฒนาโดย
 **Thaworn Saengsawang (Taworn45X)**  
 Computer Engineering Student @ RMUTI  
 Focus: Backend Engineering, Computer Vision, Edge AI & Embedded Systems
