@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\AgentWorkSpace\\Projectindeveloper\\EdgeAIConfig\\src\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8ED6C094-0626-4941-7DD3-3EEA1366044B}|EdgeAIConfig_01\\EdgeAIConfig_01.csproj|d:\\agentworkspace\\projectindeveloper\\edgeaiconfig\\src\\edgeaiconfig_01\\endpoints\\configendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8ED6C094-0626-4941-7DD3-3EEA1366044B}|EdgeAIConfig_01\\EdgeAIConfig_01.csproj|solutionrelative:edgeaiconfig_01\\endpoints\\configendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ConfigEndpoints.cs",
+              "DocumentMoniker": "D:\\AgentWorkSpace\\Projectindeveloper\\EdgeAIConfig\\src\\EdgeAIConfig_01\\Endpoints\\ConfigEndpoints.cs",
+              "RelativeDocumentMoniker": "EdgeAIConfig_01\\Endpoints\\ConfigEndpoints.cs",
+              "ToolTip": "D:\\AgentWorkSpace\\Projectindeveloper\\EdgeAIConfig\\src\\EdgeAIConfig_01\\Endpoints\\ConfigEndpoints.cs",
+              "RelativeToolTip": "EdgeAIConfig_01\\Endpoints\\ConfigEndpoints.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T11:30:37.998Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

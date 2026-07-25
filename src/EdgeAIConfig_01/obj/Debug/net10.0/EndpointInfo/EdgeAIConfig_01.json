@@ -1,0 +1,411 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "EdgeAIConfig_01 | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://0.0.0.0:5000"
+    }
+  ],
+  "paths": {
+    "/api/stream": {
+      "get": {
+        "tags": [
+          "Stream"
+        ],
+        "summary": "MJPEG live stream",
+        "description": "Pushes JPEG frames as multipart/x-mixed-replace. Served by the singleton FFmpeg ingestion engine — no duplicate FFmpeg processes per client. Max 5 concurrent connections.",
+        "operationId": "GetMjpegStream",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/config": {
+      "get": {
+        "tags": [
+          "Config"
+        ],
+        "summary": "Read current configuration",
+        "description": "Returns the full content of config.json.",
+        "operationId": "GetConfig",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppConfig"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Config"
+        ],
+        "summary": "Save configuration",
+        "description": "Atomically writes config.json and triggers Python hot-reload via mtime. Returns 200 OK (upsert semantics — config.json is a single document, not a collection).",
+        "operationId": "SaveConfig",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/system/status": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get hardware status",
+        "description": "Returns CPU temperature, usage, free memory, camera state, and FPS.",
+        "operationId": "GetSystemStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/action": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Execute system action",
+        "description": "Triggers restart_inference or reboot_pi. Requires sudoers NOPASSWD on Pi 5 (see DEC_001). Rate-limited: max 2 requests per 30 s.",
+        "operationId": "ExecuteSystemAction",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/notifications/test": {
+      "post": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Send test LINE message to configured target",
+        "description": "Pushes a fixed test message via LINE Messaging API. Returns 400 if credentials are not configured.",
+        "operationId": "TestNotification",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/notifications/trigger": {
+      "post": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Push a custom LINE message",
+        "description": "Called by the inference engine or admin to send a custom alert message.",
+        "operationId": "TriggerNotification",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TriggerNotifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AppConfig": {
+        "required": [
+          "camera_url"
+        ],
+        "type": "object",
+        "properties": {
+          "camera_url": {
+            "pattern": "^(rtsp|rtsps|http|https)://\\S+$",
+            "type": "string"
+          },
+          "model_settings": {
+            "$ref": "#/components/schemas/ModelSettings"
+          },
+          "behavior_rules": {
+            "$ref": "#/components/schemas/BehaviorRules"
+          },
+          "line_notifications": {
+            "$ref": "#/components/schemas/LineNotificationSettings"
+          }
+        }
+      },
+      "BehaviorRules": {
+        "type": "object",
+        "properties": {
+          "detect_fall": {
+            "type": "boolean"
+          },
+          "detect_inactivity": {
+            "type": "boolean"
+          },
+          "inactivity_timeout_seconds": {
+            "maximum": 3600,
+            "minimum": 1,
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "active_roi": {
+            "$ref": "#/components/schemas/RegionOfInterest"
+          }
+        }
+      },
+      "LineNotificationSettings": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "channel_access_token": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "target_id": {
+            "maxLength": 100,
+            "type": "string"
+          },
+          "notify_on_fall": {
+            "type": "boolean"
+          },
+          "notify_on_inactivity": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ModelSettings": {
+        "type": "object",
+        "properties": {
+          "model_name": {
+            "type": "string"
+          },
+          "confidence_threshold": {
+            "maximum": 1,
+            "minimum": 0,
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "iou_threshold": {
+            "maximum": 1,
+            "minimum": 0,
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "RegionOfInterest": {
+        "type": "object",
+        "properties": {
+          "x_min": {
+            "maximum": 1,
+            "minimum": 0,
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "y_min": {
+            "maximum": 1,
+            "minimum": 0,
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "x_max": {
+            "maximum": 1,
+            "minimum": 0,
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "y_max": {
+            "maximum": 1,
+            "minimum": 0,
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "SystemActionRequest": {
+        "required": [
+          "action"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        }
+      },
+      "SystemStatusResponse": {
+        "required": [
+          "cpuTemperatureCelsius",
+          "cpuUsagePercent",
+          "memoryFreeMb",
+          "cameraConnected",
+          "inferenceActive",
+          "fps"
+        ],
+        "type": "object",
+        "properties": {
+          "cpuTemperatureCelsius": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "cpuUsagePercent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "memoryFreeMb": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "cameraConnected": {
+            "type": "boolean"
+          },
+          "inferenceActive": {
+            "type": "boolean"
+          },
+          "fps": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "TriggerNotifyRequest": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "maxLength": 5000,
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Stream"
+    },
+    {
+      "name": "Config"
+    },
+    {
+      "name": "System"
+    },
+    {
+      "name": "Notifications"
+    }
+  ]
+}

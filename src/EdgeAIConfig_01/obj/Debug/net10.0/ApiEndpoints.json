@@ -1,0 +1,208 @@
+[
+  {
+    "ContainingType": "EdgeAIConfig_01.Endpoints.ConfigEndpoints",
+    "Method": "GetConfigAsync",
+    "RelativePath": "api/config/",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EdgeAIConfig_01.Models.AppConfig",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Config"
+    ],
+    "EndpointName": "GetConfig",
+    "Description": "Returns the full content of config.json.",
+    "Summary": "Read current configuration"
+  },
+  {
+    "ContainingType": "EdgeAIConfig_01.Endpoints.ConfigEndpoints",
+    "Method": "SaveConfigAsync",
+    "RelativePath": "api/config/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "config",
+        "Type": "EdgeAIConfig_01.Models.AppConfig",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      }
+    ],
+    "Tags": [
+      "Config"
+    ],
+    "EndpointName": "SaveConfig",
+    "Description": "Atomically writes config.json and triggers Python hot-reload via mtime. Returns 200 OK (upsert semantics \u2014 config.json is a single document, not a collection).",
+    "Summary": "Save configuration"
+  },
+  {
+    "ContainingType": "EdgeAIConfig_01.Endpoints.NotificationEndpoints",
+    "Method": "TestNotifyAsync",
+    "RelativePath": "api/notifications/test",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      }
+    ],
+    "Tags": [
+      "Notifications"
+    ],
+    "EndpointName": "TestNotification",
+    "Description": "Pushes a fixed test message via LINE Messaging API. Returns 400 if credentials are not configured.",
+    "Summary": "Send test LINE message to configured target"
+  },
+  {
+    "ContainingType": "EdgeAIConfig_01.Endpoints.NotificationEndpoints",
+    "Method": "TriggerNotifyAsync",
+    "RelativePath": "api/notifications/trigger",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "EdgeAIConfig_01.Endpoints.TriggerNotifyRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      }
+    ],
+    "Tags": [
+      "Notifications"
+    ],
+    "EndpointName": "TriggerNotification",
+    "Description": "Called by the inference engine or admin to send a custom alert message.",
+    "Summary": "Push a custom LINE message"
+  },
+  {
+    "ContainingType": "EdgeAIConfig_01.Endpoints.StreamEndpoints",
+    "Method": "StreamMjpegAsync",
+    "RelativePath": "api/stream",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 429
+      }
+    ],
+    "Tags": [
+      "Stream"
+    ],
+    "EndpointName": "GetMjpegStream",
+    "Description": "Pushes JPEG frames as multipart/x-mixed-replace. Served by the singleton FFmpeg ingestion engine \u2014 no duplicate FFmpeg processes per client. Max 5 concurrent connections.",
+    "Summary": "MJPEG live stream"
+  },
+  {
+    "ContainingType": "EdgeAIConfig_01.Endpoints.SystemEndpoints",
+    "Method": "ExecuteActionAsync",
+    "RelativePath": "api/system/action",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "EdgeAIConfig_01.Models.SystemActionRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 429
+      }
+    ],
+    "Tags": [
+      "System"
+    ],
+    "EndpointName": "ExecuteSystemAction",
+    "Description": "Triggers restart_inference or reboot_pi. Requires sudoers NOPASSWD on Pi 5 (see DEC_001). Rate-limited: max 2 requests per 30 s.",
+    "Summary": "Execute system action"
+  },
+  {
+    "ContainingType": "EdgeAIConfig_01.Endpoints.SystemEndpoints",
+    "Method": "GetStatusAsync",
+    "RelativePath": "api/system/status",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EdgeAIConfig_01.Models.SystemStatusResponse",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "System"
+    ],
+    "EndpointName": "GetSystemStatus",
+    "Description": "Returns CPU temperature, usage, free memory, camera state, and FPS.",
+    "Summary": "Get hardware status"
+  }
+]

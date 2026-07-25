@@ -1,0 +1,15 @@
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\EdgeAIConfig_01
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\appsettings.Development.json
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\appsettings.json
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\config.json
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\EdgeAIConfig_01.dll
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\EdgeAIConfig_01.deps.json
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\EdgeAIConfig_01.runtimeconfig.json
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\EdgeAIConfig_01.pdb
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\Microsoft.AspNetCore.OpenApi.dll
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\Microsoft.Data.Sqlite.dll
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\Microsoft.OpenApi.dll
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\SQLitePCLRaw.batteries_v2.dll
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\SQLitePCLRaw.core.dll
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\SQLitePCLRaw.provider.e_sqlite3.dll
+D:\AgentWorkSpace\Projectindeveloper\EdgeAIConfig\src\EdgeAIConfig_01\bin\publish_pi\libe_sqlite3.so
